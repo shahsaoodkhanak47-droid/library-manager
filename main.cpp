@@ -71,15 +71,36 @@ void displayBooks(const vector<Book>& books) {
     }
 }
 
+void searchBookById(const vector<Book>& books) {
+    int id = readInteger("Enter Book ID to search: ");
+    if (books.empty()) {
+        cout << "No books are available to search.\n";
+        return;
+    }
+
+    for (const Book& book : books) {
+        if (book.id == id) {
+            cout << "Search result - Book found:\n";
+            cout << "ID: " << book.id
+                 << " | Title: " << book.title
+                 << " | Author: " << book.author
+                 << " | Status: " << book.availability << '\n';
+            return;
+        }
+    }
+    cout << "No book found with ID " << id << ".\n";
+}
+
 int main() {
     vector<Book> books;
     int choice;
 
     while (true) {
-        cout << "\n=== Library Manager - Main Branch ===\n";
+        cout << "\n=== Library Manager - Main ===\n";
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
-        cout << "3. Exit\n";
+        cout << "3. Search Book by ID\n";
+        cout << "4. Exit\n";
         cout << "Choose an option: ";
 
         if (!(cin >> choice)) {
@@ -97,6 +118,9 @@ int main() {
                 displayBooks(books);
                 break;
             case 3:
+                searchBookById(books);
+                break;
+            case 4:
                 cout << "Exiting Library Manager.\n";
                 return 0;
             default:
