@@ -91,6 +91,38 @@ void searchBookById(const vector<Book>& books) {
     cout << "No book found with ID " << id << ".\n";
 }
 
+void issueBook(vector<Book>& books) {
+    int id = readInteger("Enter Book ID to issue: ");
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (book.availability == "Issued") {
+                cout << "The book is already issued.\n";
+                return;
+            }
+            book.availability = "Issued";
+            cout << "Book issued successfully.\n";
+            return;
+        }
+    }
+    cout << "No book found with ID " << id << ".\n";
+}
+
+void returnBook(vector<Book>& books) {
+    int id = readInteger("Enter Book ID to return: ");
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (book.availability == "Available") {
+                cout << "The book is already available.\n";
+                return;
+            }
+            book.availability = "Available";
+            cout << "Book returned successfully.\n";
+            return;
+        }
+    }
+    cout << "No book found with ID " << id << ".\n";
+}
+
 int main() {
     vector<Book> books;
     int choice;
@@ -100,7 +132,9 @@ int main() {
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
         cout << "3. Search Book by ID\n";
-        cout << "4. Exit\n";
+        cout << "4. Issue a Book\n";
+        cout << "5. Return a Book\n";
+        cout << "6. Exit\n";
         cout << "Choose an option: ";
 
         if (!(cin >> choice)) {
@@ -121,6 +155,12 @@ int main() {
                 searchBookById(books);
                 break;
             case 4:
+                issueBook(books);
+                break;
+            case 5:
+                returnBook(books);
+                break;
+            case 6:
                 cout << "Exiting Library Manager.\n";
                 return 0;
             default:
