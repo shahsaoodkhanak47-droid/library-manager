@@ -73,9 +73,14 @@ void displayBooks(const vector<Book>& books) {
 
 void searchBookById(const vector<Book>& books) {
     int id = readInteger("Enter Book ID to search: ");
+    if (books.empty()) {
+        cout << "No books are available to search.\n";
+        return;
+    }
+
     for (const Book& book : books) {
         if (book.id == id) {
-            cout << "Book found:\n";
+            cout << "Search result - Book found:\n";
             cout << "ID: " << book.id
                  << " | Title: " << book.title
                  << " | Author: " << book.author
