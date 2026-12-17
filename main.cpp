@@ -76,7 +76,7 @@ int main() {
     int choice;
 
     while (true) {
-        cout << "\n=== Library Manager ===\n";
+        cout << "\n=== Library Manager - Main Branch ===\n";
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
         cout << "3. Exit\n";
