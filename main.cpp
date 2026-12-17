@@ -32,6 +32,10 @@ int readInteger(const string& prompt) {
 
 void addBook(vector<Book>& books) {
     int id = readInteger("Enter Book ID: ");
+    if (id <= 0) {
+        cout << "Book ID must be a positive number.\n";
+        return;
+    }
 
     for (const Book& book : books) {
         if (book.id == id) {
